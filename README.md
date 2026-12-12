@@ -21,6 +21,7 @@ copy of any template**.
 | --- | --- | --- | --- | --- | --- |
 | Cal (community build) | [`calcom/cal.diy`](https://github.com/calcom/cal.diy) | MIT | `metadata-only` | `beta` | [`ever-works/cal-template`](https://github.com/ever-works/cal-template) |
 | Umami | [`umami-software/umami`](https://github.com/umami-software/umami) | MIT | `metadata-only` | `beta` | [`ever-works/umami-template`](https://github.com/ever-works/umami-template) |
+| Ever Gauzy | [`ever-co/gauzy`](https://github.com/ever-co/gauzy) | AGPL-3.0-only | `metadata-only` | `beta` | [`ever-works/ever-gauzy-template`](https://github.com/ever-works/ever-gauzy-template) |
 
 **Cal** is open-source scheduling. Its Blueprint targets the upstream's **community edition** —
 `calcom/cal.diy`, which the upstream calls *Cal.diy* — carries the trademark notice the upstream requires,
@@ -31,6 +32,11 @@ upstream (`code-bearing`) remains a future option.
 
 **Umami** is privacy-first, cookieless web analytics. Its Blueprint deploys the upstream's published
 container image pinned by digest, so a run spends no build minutes.
+
+**Ever Gauzy** is the open business management platform (time tracking, projects, people, invoices). Its
+Blueprint gives one company its **own installation**: the upstream's three published images (API, web app,
+worker) pinned by digest, a Postgres and a Redis that belong to that App alone, one public address, and public
+sign-up closed, so the first start creates one workspace and its Super Admin.
 
 ### Website/Work Templates
 
@@ -122,8 +128,9 @@ A licence the registry cannot identify is treated as `amber`.
 | [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) | Runs the check on every pull request, on every push to `main`, weekly, and on demand. |
 
 `schema/app-spec.schema.json` is a verbatim copy of the platform's published App spec schema,
-`packages/agent/src/works-config/schema/app-spec.v1.schema.json` in `ever-works/ever-works` (branch
-`feat/app-works-implementation`, commit `c7ca76c`); refresh it by copying that file again, never by editing it here.
+`packages/agent/src/works-config/schema/app-spec.v1.schema.json` in `ever-co/works` (branch `develop`, commit
+`0a1afeb`, where the file last changed in `e96a957`: `components[].image`); refresh it by copying that file again,
+never by editing it here.
 
 ## What CI checks
 

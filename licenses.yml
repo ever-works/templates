@@ -19,6 +19,8 @@
 # Which row uses which license (the authoritative link is each row's `license.spdx` in
 # `manifest.json`; this comment is only here so a person can review the registry at a glance):
 #   AGPL-3.0-only  ever-works/{directory-web,directory-web-minimal,web,web-minimal}-template
+#   AGPL-3.0-only  ever-co/gauzy, the app source of ever-works/ever-gauzy-template (the template's own
+#                  content is MIT)
 #   MIT            ever-works/{cal,umami}-template and their app sources
 #                  (calcom/cal.diy, umami-software/umami)
 #   MIT            ever-works/templates itself (this repository's own content — see LICENSE)

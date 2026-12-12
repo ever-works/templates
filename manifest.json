@@ -4,7 +4,7 @@
 	"generatedBy": "manual",
 	"status": "seed",
 	"catalogOrganization": "ever-works",
-	"updatedAt": "2026-10-17",
+	"updatedAt": "2026-12-12",
 	"notes": [
 		"SEED / DRAFT — hand-authored on 2026-09-17 to create the repository; reduced to the listing only on 2026-09-26.",
 		"This file is the LISTING: one row per template repository we keep, website and app alike.",
@@ -204,6 +204,52 @@
 				"The spec deploys the upstream's published image pinned by digest, so a run spends no build minutes; switching build.strategy to dockerfile builds the fork, which is why the app-source fork must exist (template README, 'Evolving an Umami App Work').",
 				"Released 2026-10-17 as status 'beta' (selectable): tag v0.1.0 (= blueprint.version) was created on main head 7aeb58047d1796ecf7826ef5e09a513e160473ec, and the spec validates in blueprint mode with 0 errors. Still unverified: nothing has run on a cluster (blueprint.verified false), and the spec's blueprint.sha is still the all-zero placeholder.",
 				"template.ref is the tag v0.1.0 and template.sha its commit (7aeb58047d1796ecf7826ef5e09a513e160473ec), as CONTRIBUTING.md's release step requires. Moving to 'production' needs a green verification run on a cluster."
+			]
+		},
+		{
+			"slug": "ever-gauzy",
+			"name": "Ever Gauzy",
+			"summary": "Open business management platform (time tracking, projects, people, invoices) as one company's own installation: API, web app, worker, Postgres and Redis on one address.",
+			"kind": "app",
+			"status": "beta",
+			"role": "website",
+			"workRepositorySuffix": "-app",
+			"shape": "metadata-only",
+			"appSource": {
+				"mode": "repository",
+				"repo": "ever-co/gauzy",
+				"defaultBranch": "develop"
+			},
+			"template": {
+				"repo": "ever-works/ever-gauzy-template",
+				"url": "https://github.com/ever-works/ever-gauzy-template",
+				"ref": "v0.1.0",
+				"sha": "77ddd5c08070273cb068e55e1de9239e3eee2878",
+				"isGitHubTemplate": false
+			},
+			"blueprint": {
+				"id": "ever-gauzy",
+				"version": "0.1.0",
+				"topic": "ever-works-app-blueprint",
+				"verified": false
+			},
+			"upstreams": [
+				{
+					"repo": "ever-co/gauzy",
+					"aliases": ["ever-co/ever-gauzy"],
+					"refs": { "branches": ["develop"] }
+				}
+			],
+			"license": { "spdx": "AGPL-3.0-only", "class": "green", "source": "upstream" },
+			"managedHosting": { "allowed": true },
+			"tags": ["business", "time-tracking", "projects", "postgres", "redis"],
+			"notes": [
+				"Template repository ever-works/ever-gauzy-template. Its spec (.works/works.yml), shape (.works/template.yml) and documentation (README.md) live there; ever-co/works keeps a copy of the spec as a test fixture (APW-13 golden paths, blueprints/ever-gauzy), validated by its product-blueprints suite.",
+				"Upstream is ever-co/gauzy (named ever-co/ever-gauzy until 2026-12-05; GitHub redirects the old name). The platform's name probe finds this template from the old name (ever-gauzy-template) but not from the new one (gauzy-template), so the catalog card, which names the Blueprint id, is the reliable way in.",
+				"Metadata-only: the template holds our metadata and no application source. The spec deploys the upstream's three published images (gauzy-api, gauzy-webapp, gauzy-worker) pinned by digest, so a run spends no build minutes; creating an App Work still forks ever-co/gauzy (about 340 MB) as the Work Repository.",
+				"One company's own installation: its own Postgres 17 and Redis, migrations in a pre-deploy job, public sign-up closed, the web app's nginx as the one public address (it forwards the API's paths). Managed hosting is allowed: AGPL-3.0 is class green, with a network source offer.",
+				"Status 'beta' (selectable) from 2026-12-12: the spec validates in blueprint mode with 0 errors and ran end to end in Docker with each component's command, uid and environment (template README, 'Ran locally'). Still unverified: nothing has run on a cluster (blueprint.verified false), and the spec's blueprint.sha is still the all-zero placeholder.",
+				"template.sha is the reviewed commit of the template's first pull request. Release: merge it with a merge commit, add the topic ever-works-app-blueprint and tag v0.1.0 (= blueprint.version) on this commit. Until the topic is added the platform's resolver does not admit the template. Moving to 'production' needs a green verification run on a cluster."
 			]
 		}
 	]
